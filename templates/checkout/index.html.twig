@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Checkout - Petit Cosmétiques{% endblock %}
+
+{% block body %}
+<h1 class="text-pink">Finaliser la commande</h1>
+
+{% if items is empty %}
+    <p>Votre panier est vide. <a href="{{ path('product_index') }}">Retournez aux produits</a></p>
+{% else %}
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card" style="border: none; border-radius: 15px; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; padding: 1.5rem;">
+                    <h4 class="mb-0" style="font-weight: 600;">
+                        <i class="fas fa-user me-2"></i>Vos informations
+                    </h4>
+                </div>
+                <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem;">
+                    <form method="post" action="{{ path('checkout_index') }}">
+                        <div class="mb-3">
+                            <label class="form-label">Nom complet</label>
+                            <input type="text" name="name" class="form-control" required
+                                   value="{{ app.user ? app.user.email|split('@')[0] : '' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" required
+                                   value="{{ app.user ? app.user.email : '' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Adresse</label>
+                            <textarea name="address" class="form-control" rows="4" required>{{ app.user and app.user.adresse ? app.user.adresse : '' }}</textarea>
+                        </div>
+                        <button type="submit" class="btn w-100" style="background: linear-gradient(135deg, #d63384, #f06595) !important; border: none !important; color: white !important; padding: 12px 24px; font-weight: 600; border-radius: 8px;">
+                            <i class="fas fa-credit-card me-2"></i>Confirmer la commande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card" style="border: none; border-radius: 15px; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; padding: 1.5rem;">
+                    <h4 class="mb-0" style="font-weight: 600;">
+                        <i class="fas fa-shopping-bag me-2"></i>Résumé de la commande
+                    </h4>
+                </div>
+                <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem;">
+                    <ul class="list-group mb-3">
+                        {% for it in items %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ it.product.name }}</strong><br>
+                                    <small>{{ it.product.price }} € x {{ it.quantity }}</small>
+                                </div>
+                                <span class="text-pink fw-bold">{{ it.subtotal|number_format(2, ',', ' ') }} €</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Total :</h5>
+                        <h4 class="mb-0 text-pink">{{ total|number_format(2, ',', ' ') }} €</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

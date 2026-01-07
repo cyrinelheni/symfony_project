@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion Produits - Admin{% endblock %}
+
+{% block body %}
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-opacity-15 ">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="text-pink mb-0">Produits</h1>
+            <a href="{{ path('admin_products_new') }}" class="btn btn-pink">
+                Nouveau produit
+            </a>
+        </div>
+    </div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Catégorie</th>
+            <th>Prix</th>
+            <th>Stock</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category ? product.category.name : '' }}</td>
+                <td>{{ product.price }} €</td>
+                <td>{{ product.stock }}</td>
+                <td class="text-end">
+                    <a href="{{ path('admin_products_edit', {id: product.id}) }}" class="btn btn-sm btn-outline-secondary">Éditer</a>
+                    <form method="post" action="{{ path('admin_products_delete', {id: product.id}) }}" style="display:inline-block;" onsubmit="return confirm('Supprimer ce produit ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">Aucun produit.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

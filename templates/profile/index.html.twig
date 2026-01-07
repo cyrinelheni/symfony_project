@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - Petit Cosmétiques{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Informations du profil -->
+            <div class="card mb-4" style="border: none; border-radius: 15px; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; text-align: center; padding: 1.5rem;">
+                    <h4 class="mb-0" style="font-weight: 600; font-size: 1.5rem;">
+                        <i class="fas fa-user me-2"></i>Mon Profil
+                    </h4>
+                </div>
+                <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem;">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-circle fa-5x text-pink mb-3"></i>
+                        <h5 class="text-pink">{{ user.email }}</h5>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="text-muted small">Email</label>
+                        <p class="mb-0"><strong>{{ user.email }}</strong></p>
+                    </div>
+                    
+                    {% if user.telephone %}
+                    <div class="mb-3">
+                        <label class="text-muted small">Téléphone</label>
+                        <p class="mb-0"><strong>{{ user.telephone }}</strong></p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.adresse %}
+                    <div class="mb-3">
+                        <label class="text-muted small">Adresse</label>
+                        <p class="mb-0"><strong>{{ user.adresse }}</strong></p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <!-- Mes commandes -->
+            <div class="card" style="border: none; border-radius: 15px; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; padding: 1.5rem;">
+                    <h4 class="mb-0" style="font-weight: 600; font-size: 1.5rem;">
+                        <i class="fas fa-shopping-bag me-2"></i>Mes Commandes
+                    </h4>
+                </div>
+                <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem;">
+                    {% if orders|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Commande #</th>
+                                        <th>Date</th>
+                                        <th>Montant</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for order in orders %}
+                                        <tr>
+                                            <td><strong>#{{ order.id }}</strong></td>
+                                            <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+                                            <td><strong class="text-pink">{{ order.total }} €</strong></td>
+                                            <td>
+                                                <span class="badge bg-{{ order.getStatusColor() }}">
+                                                    {{ order.getStatusLabel() }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a href="{{ path('app_profile_order_show', {id: order.id}) }}" 
+                                                   class="btn btn-sm" style="background: linear-gradient(135deg, #d63384, #f06595) !important; border: none !important; color: white !important; padding: 6px 12px; font-weight: 600; border-radius: 6px;">
+                                                    <i class="fas fa-eye me-1"></i>Voir
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center text-muted py-5">
+                            <i class="fas fa-inbox fa-4x mb-3"></i>
+                            <h5>Vous n'avez pas encore de commandes</h5>
+                            <p class="mb-4">Commencez vos achats pour voir vos commandes ici.</p>
+                            <a href="{{ path('product_index') }}" class="btn" style="background: linear-gradient(135deg, #d63384, #f06595) !important; border: none !important; color: white !important; padding: 12px 24px; font-weight: 600; border-radius: 8px;">
+                                <i class="fas fa-shopping-bag me-2"></i>Commencer mes achats
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

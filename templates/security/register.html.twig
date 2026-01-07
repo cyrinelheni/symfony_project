@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow" style="border: none; border-radius: 15px; overflow: hidden;">
+            <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; text-align: center; padding: 1.5rem;">
+                <h4 class="mb-0" style="font-weight: 600; font-size: 1.5rem;">
+                    <i class="fas fa-user-plus me-2"></i>Inscription Client
+                </h4>
+            </div>
+            <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem; border: none;">
+                {{ form_start(registrationForm) }}
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(registrationForm.nom, 'Nom', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(registrationForm.nom, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.nom) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(registrationForm.prenom, 'Prénom', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(registrationForm.prenom, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.prenom) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(registrationForm.telephone, 'Téléphone', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.telephone, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.telephone) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(registrationForm.adresse, 'Adresse', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(registrationForm.adresse, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.adresse) }}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(registrationForm.plainPassword.first, 'Mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.plainPassword.first) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(registrationForm.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.plainPassword.second) }}
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn" style="background: linear-gradient(135deg, #d63384, #f06595) !important; border: none !important; color: white !important; padding: 12px 24px; font-weight: 600; border-radius: 8px; transition: all 0.3s ease;">
+                        <i class="fas fa-user-plus me-2"></i>S'inscrire
+                    </button>
+                </div>
+
+                {{ form_end(registrationForm) }}
+            </div>
+            <div class="card-footer text-center">
+                <small class="text-muted">
+                    Déjà un compte ? 
+                    <a href="{{ path('app_login') }}">Se connecter</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

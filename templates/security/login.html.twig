@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow" style="border: none; border-radius: 15px; overflow: hidden;">
+            <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; text-align: center; padding: 1.5rem;">
+                <h4 class="mb-0" style="font-weight: 600; font-size: 1.5rem;">
+                    <i class="fas fa-sign-in-alt me-2"></i>Connexion
+                </h4>
+            </div>
+            <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem; border: none;">
+                <form method="post">
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                    {% endif %}
+
+                    {% if app.user %}
+                        <div class="mb-3">
+                            Vous êtes connecté en tant que {{ app.user.userIdentifier }}, 
+                            <a href="{{ path('app_logout') }}">Déconnexion</a>
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="inputEmail" class="form-label">Email</label>
+                        <input type="email" value="{{ last_username }}" name="email" id="inputEmail" 
+                               class="form-control" autocomplete="email" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputPassword" class="form-label">Mot de passe</label>
+                        <input type="password" name="password" id="inputPassword" 
+                               class="form-control" autocomplete="current-password" required>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <div class="d-grid">
+                        <button class="btn" style="background: linear-gradient(135deg, #d63384, #f06595) !important; border: none !important; color: white !important; padding: 12px 24px; font-weight: 600; border-radius: 8px; transition: all 0.3s ease;" type="submit">
+                            <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <small class="text-muted">
+                    Pas encore de compte ? 
+                    <a href="{{ path('app_register') }}">S'inscrire</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

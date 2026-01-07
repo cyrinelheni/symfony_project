@@ -1,0 +1,266 @@
+:root {
+    --pink-50: #fff0f5;
+    --pink-100: #ffe0ec;
+    --pink-200: #ffc0db;
+    --pink-300: #ffa0ca;
+    --pink-400: #ff80b9;
+    --pink-500: #ff60a8;
+    --pink-600: #ff4097;
+    --pink-700: #ff2086;
+    --pink-800: #e6006d;
+    --pink-900: #cc0059;
+
+    --primary: var(--pink-500);
+    --primary-light: var(--pink-100);
+    --primary-dark: var(--pink-700);
+
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+    --text-light: #a0aec0;
+
+    --bg-white: #ffffff;
+    --bg-light: #fafbfc;
+    --bg-gray: #f7fafc;
+
+    --shadow-sm: 0 1px 3px rgba(255, 96, 168, 0.05);
+    --shadow-md: 0 4px 6px rgba(255, 96, 168, 0.07);
+    --shadow-lg: 0 10px 15px rgba(255, 96, 168, 0.1);
+    --shadow-xl: 0 20px 25px rgba(255, 96, 168, 0.15);
+
+    --border-light: #fce4ec;
+    --border-medium: #f8bbd9;
+}
+
+body {
+    background: linear-gradient(135deg, var(--pink-50) 0%, var(--bg-white) 50%, var(--pink-100) 100%);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+.navbar {
+    background: linear-gradient(135deg, var(--pink-400) 0%, var(--pink-600) 100%) !important;
+    box-shadow: var(--shadow-md);
+}
+
+.navbar-brand,
+.navbar-nav .nav-link {
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.navbar-nav .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.col-md-4.col-lg-3.mb-4 {
+    display: flex;
+    align-items: stretch;
+}
+
+.card.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+
+.card.product-card .product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: #fff;
+}
+
+
+.card.product-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card.product-card .card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 4.2em;
+    line-height: 1.4em;
+    margin-bottom: 0.5rem;
+}
+
+.card.product-card .d-flex.justify-content-between.align-items-center.mb-3 {
+    min-height: 2.5em;
+}
+
+.card.product-card .btn-group {
+    margin-top: 0.5rem;
+}
+
+.btn-pink {
+    background: linear-gradient(135deg, var(--pink-400) 0%, var(--pink-600) 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-pink:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-outline-pink {
+    color: var(--pink-600);
+    border: 2px solid var(--pink-400);
+    background: transparent;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-pink:hover {
+    background: var(--pink-400);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.pagination .page-link {
+    color: var(--pink-600);
+    border: 2px solid var(--border-light);
+    background: var(--bg-white);
+    border-radius: 10px;
+    margin: 0 2px;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background: var(--pink-400);
+    color: #fff;
+    border-color: var(--pink-400);
+    transform: translateY(-2px);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--pink-400) 0%, var(--pink-600) 100%);
+    border-color: var(--pink-400);
+    box-shadow: var(--shadow-md);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--pink-400) 0%, var(--pink-600) 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--pink-500) 0%, var(--pink-700) 100%);
+}
+/* Forcer les couleurs des cards administrateur */
+.admin-body .card.product-card,
+.admin-body .card.dashboard-card,
+.admin-body .card.stat-card,
+.admin-body .card.border-pink {
+    background: #ffffff !important;
+    border: 1px solid #f8bbd9 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 6px rgba(233, 30, 99, 0.07) !important;
+}
+
+/* Forcer les couleurs des headers de cards */
+.admin-body .card-header {
+    background: linear-gradient(135deg, rgba(233,30,99,0.15), rgba(233,30,99,0.05)) !important;
+    color: #2d3748 !important;
+    border-bottom: 2px solid #f06292 !important;
+}
+
+/* Forcer les stat cards avec les bonnes couleurs */
+.admin-body .stat-card.bg-pink {
+    background: linear-gradient(135deg, #e91e63, #c2185b) !important;
+    color: white !important;
+}
+
+.admin-body .stat-card.bg-secondary {
+    background: linear-gradient(135deg, #f06292, #ec407a) !important;
+    color: white !important;
+}
+
+.admin-body .stat-card.bg-success {
+    background: linear-gradient(135deg, #f48fb1, #f06292) !important;
+    color: white !important;
+}
+
+.admin-body .stat-card.bg-info {
+    background: linear-gradient(135deg, #ce93d8, #ba68c8) !important;
+    color: white !important;
+}
+
+/* Forcer les boutons admin */
+.admin-body .btn-admin-primary {
+    background: linear-gradient(135deg, #e91e63, #c2185b) !important;
+    border: none !important;
+    color: white !important;
+}
+
+.admin-body .btn-admin-outline {
+    background: transparent !important;
+    border: 2px solid #e91e63 !important;
+    color: #e91e63 !important;
+}
+
+/* Forcer les textes dans les cards */
+.admin-body .card-title,
+.admin-body .card-text,
+.admin-body .table {
+    color: #2d3748 !important;
+}
+
+/* Forcer les badges */
+.admin-body .badge.bg-pink {
+    background-color: #e91e63 !important;
+}
+
+.admin-body .badge.bg-primary {
+    background-color: #f06292 !important;
+}
+
+/* Override les styles de hover des cards produits */
+.admin-body .card.product-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 10px 25px rgba(233, 30, 99, 0.15) !important;
+}

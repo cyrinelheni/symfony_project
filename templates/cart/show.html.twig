@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panier - Petit Cosmétiques{% endblock %}
+
+{% block body %}
+<h1 class="text-pink">Mon panier</h1>
+
+{% if items is empty %}
+    <p>Votre panier est vide.</p>
+{% else %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Sous-total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td><a href="{{ path('product_show', {slug: item.product.slug}) }}">{{ item.product.name }}</a></td>
+                        <td>{{ item.product.price }} €</td>
+                        <td>
+                            <form method="post" action="{{ path('cart_remove', {id: item.product.id }) }}" style="display: inline;">
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99" class="form-control form-control-sm" style="width: 80px; display: inline-block; margin-right: 10px;">
+                                <button type="submit" class="btn btn-sm btn-outline-primary" title="Mettre à jour">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </form>
+                        </td>
+                        <td>{{ item.subtotal|number_format(2, ',', ' ') }} €</td>
+                        <td>
+                            <form method="post" action="{{ path('cart_remove', {id: item.product.id}) }}">
+                                <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-end">
+        <h4>Total : <span class="text-pink ms-2">{{ total|number_format(2, ',', ' ') }} €</span></h4>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-between">
+        <a href="{{ path('product_index') }}" class="btn btn-outline-secondary">Continuer mes achats</a>
+        <a href="{{ path('checkout_index') }}" class="btn btn-pink">Passer à la caisse</a>
+    </div>
+{% endif %}
+{% endblock %}

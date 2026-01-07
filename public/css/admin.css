@@ -1,0 +1,168 @@
+/* Admin Dashboard Specific Styles - Pink Theme */
+
+/* Reset problematic styles from main site.css but keep pink theme */
+body.admin-body {
+    background: #fff5f8 !important;
+    background-image: none !important;
+}
+
+/* Admin navbar - pink theme */
+.admin-navbar {
+    background: linear-gradient(135deg, #e91e63, #c2185b) !important;
+    box-shadow: 0 2px 4px rgba(233, 30, 99, 0.2);
+}
+
+.admin-navbar .navbar-brand,
+.admin-navbar .navbar-nav .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+.admin-navbar .navbar-nav .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+/* Dashboard card header - pink theme with good contrast */
+.dashboard-card .card-header {
+    background: linear-gradientrgba(233,30,99,0.15) !important;
+    color: black!important;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-bottom: 3px solid #f06292;
+}
+
+/* Stat cards - pink variations */
+.stat-card {
+    border: none;
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card.bg-pink {
+    background: linear-gradient(135deg, #8b173e, #c2185b) !important;
+}
+
+.stat-card.bg-secondary {
+    background: linear-gradient(135deg, #f06292, #ec407a) !important;
+}
+
+.stat-card.bg-success {
+    background: linear-gradient(135deg, #f48fb1, #f06292) !important;
+}
+
+.stat-card.bg-info {
+    background: linear-gradient(135deg, #ce93d8, #ba68c8) !important;
+}
+
+/* Admin buttons - pink theme */
+.btn-admin-primary {
+    background: linear-gradient(135deg, #1e39e9, #1840c2);
+    border: none;
+    color: white;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-admin-primary:hover {
+    background: linear-gradient(135deg, #c2185b, #ad1457);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+}
+
+.btn-admin-outline {
+    background: transparent;
+    border: 2px solid #e91e63;
+    color: #e91e63;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-admin-outline:hover {
+    background: #e91e63;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+}
+
+/* Fix card text visibility with pink theme */
+.dashboard-card .card-text,
+.dashboard-card .card-title {
+    color: #333 !important;
+}
+
+/* Fix table styling */
+.dashboard-card .table {
+    color: #333;
+}
+
+.dashboard-card .table th {
+    background: #fce4ec;
+    border-bottom: 2px solid #f8bbd9;
+    font-weight: 600;
+}
+
+/* Fix list groups */
+.dashboard-card .list-group-item {
+    border-color: #f8bbd9;
+    color: #333;
+}
+
+.dashboard-card .list-group-item:hover {
+    background: #fce4ec;
+}
+
+/* Fix badges - pink theme */
+.badge {
+    font-weight: 500;
+}
+
+/* Pink theme for elements */
+.dashboard-card .text-pink {
+    color: #e91e63 !important;
+}
+
+.dashboard-card .border-pink {
+    border-color: #f8bbd9 !important;
+}
+
+/* Fix form controls */
+.dashboard-card .form-control {
+    border-color: #f8bbd9;
+    color: #333;
+}
+
+.dashboard-card .form-control:focus {
+    border-color: #e91e63;
+    box-shadow: 0 0 0 0.2rem rgba(233, 30, 99, 0.25);
+}
+
+/* Fix alerts */
+.dashboard-card .alert {
+    border: none;
+    border-radius: 6px;
+}
+
+/* Fix pagination */
+.dashboard-card .pagination .page-link {
+    color: #e91e63;
+    border-color: #f8bbd9;
+}
+
+.dashboard-card .pagination .page-link:hover {
+    background: #fce4ec;
+    border-color: #f8bbd9;
+}
+
+.dashboard-card .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #e91e63, #c2185b);
+    border-color: #e91e63;
+}

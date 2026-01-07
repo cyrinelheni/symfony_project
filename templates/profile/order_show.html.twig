@@ -1,0 +1,219 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande #{{ order.id }} - Petit Cosmétiques{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- En-tête de la commande -->
+            <div class="card mb-4" style="border: none; border-radius: 15px; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; padding: 1.5rem;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-0" style="font-weight: 600; font-size: 1.5rem;">
+                                <i class="fas fa-shopping-bag me-2"></i>Commande #{{ order.id }}
+                            </h3>
+                            <small class="opacity-75">Passée le {{ order.createdAt|date('d/m/Y à H:i') }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-{{ order.getStatusColor() }} fs-6 px-3 py-2">
+                                <i class="fas fa-info-circle me-1"></i>{{ order.getStatusLabel() }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-3">Informations de livraison</h6>
+                            <p class="mb-2"><strong>Nom :</strong> {{ order.customerName }}</p>
+                            <p class="mb-2"><strong>Email :</strong> {{ order.customerEmail }}</p>
+                            <p class="mb-0"><strong>Adresse :</strong> {{ order.customerAddress|nl2br }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-3">Récapitulatif</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Total des produits :</span>
+                                <strong>{{ order.total }} €</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Livraison :</span>
+                                <strong>Gratuite</strong>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <h5>Total :</h5>
+                                <h5 class="text-pink">{{ order.total }} €</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suivi de la commande -->
+            <div class="card mb-4" style="border: none; border-radius: 15px; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; padding: 1.5rem;">
+                    <h4 class="mb-0" style="font-weight: 600; font-size: 1.2rem;">
+                        <i class="fas fa-truck me-2"></i>Suivi de votre commande
+                    </h4>
+                </div>
+                <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem;">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- Timeline du suivi -->
+                            <div class="timeline">
+                                <div class="timeline-step {{ order.status == 'pending' ? 'active' : '' }} {{ order.status != 'pending' ? 'completed' : '' }}">
+                                    <div class="timeline-dot {{ order.status != 'pending' ? 'bg-success' : 'bg-warning' }}">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Commande en attente</h6>
+                                        <small class="text-muted">Votre commande est en attente de validation</small>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-step {{ order.status == 'confirmed' ? 'active' : '' }} {{ order.status in ['shipped', 'delivered'] ? 'completed' : '' }}">
+                                    <div class="timeline-dot {{ order.status in ['shipped', 'delivered'] ? 'bg-success' : (order.status == 'confirmed' ? 'bg-info' : 'bg-secondary') }}">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Commande confirmée</h6>
+                                        <small class="text-muted">Votre commande a été validée par l'administrateur</small>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-step {{ order.status == 'shipped' ? 'active' : '' }} {{ order.status == 'delivered' ? 'completed' : '' }}">
+                                    <div class="timeline-dot {{ order.status == 'delivered' ? 'bg-success' : (order.status == 'shipped' ? 'bg-primary' : 'bg-secondary') }}">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Commande expédiée</h6>
+                                        <small class="text-muted">Votre commande est en cours de livraison</small>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-step {{ order.status == 'delivered' ? 'active' : '' }}">
+                                    <div class="timeline-dot {{ order.status == 'delivered' ? 'bg-success' : 'bg-secondary' }}">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6>Livraison effectuée</h6>
+                                        <small class="text-muted">Votre commande a été livrée avec succès</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détails des produits -->
+            <div class="card" style="border: none; border-radius: 15px; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #d63384, #f06595) !important; color: white !important; padding: 1.5rem;">
+                    <h4 class="mb-0" style="font-weight: 600; font-size: 1.2rem;">
+                        <i class="fas fa-box me-2"></i>Détails des produits
+                    </h4>
+                </div>
+                <div class="card-body" style="background-color: #fff5f8 !important; padding: 2rem;">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Produit</th>
+                                    <th>Prix unitaire</th>
+                                    <th>Quantité</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.items %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% if item.product.image %}
+                                                    <img src="{{ asset('images/products/' ~ item.product.image) }}" 
+                                                         alt="{{ item.product.name }}" 
+                                                         style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" 
+                                                         class="me-3">
+                                                {% endif %}
+                                                <div>
+                                                    <strong>{{ item.product.name }}</strong>
+                                                    {% if item.product.category %}
+                                                        <br><small class="text-muted">{{ item.product.category.name }}</small>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ item.price }} €</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td><strong class="text-pink">{{ item.price * item.quantity }} €</strong></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="text-center mt-4">
+                <a href="{{ path('app_profile') }}" class="btn btn-secondary me-2">
+                    <i class="fas fa-arrow-left me-2"></i>Retour à mon profil
+                </a>
+                {% if order.status == 'delivered' %}
+                    <a href="{{ path('product_index') }}" class="btn" style="background: linear-gradient(135deg, #d63384, #f06595) !important; border: none !important; color: white !important; padding: 12px 24px; font-weight: 600; border-radius: 8px;">
+                        <i class="fas fa-shopping-bag me-2"></i>Nouveaux achats
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline {
+    position: relative;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.timeline-step {
+    position: relative;
+    margin-bottom: 30px;
+    padding-left: 20px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -25px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+}
+
+.timeline-step.completed .timeline-content {
+    opacity: 0.8;
+}
+
+.timeline-step.active .timeline-content h6 {
+    color: #d63384;
+    font-weight: 600;
+}
+</style>
+{% endblock %}

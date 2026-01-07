@@ -1,0 +1,324 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de Bord Administrateur{% endblock %}
+
+{% block stylesheets %}
+<style>
+.stat-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.recent-order-item {
+    transition: all 0.3s ease;
+}
+.recent-order-item:hover {
+    background-color: var(--pink-100);
+    transform: translateX(5px);
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-pink text-pink">
+                    <h3 class="mb-0">
+                        <i class="fas fa-tachometer-alt me-2"></i>Tableau de Bord Administrateur
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <!-- Statistiques principales -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card stat-card bg-pink text-black shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0">{{ stats.total_products }}</h4>
+                                            <small>Produits</small>
+                                        </div>
+                                        <i class="fas fa-box-open fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent border-0">
+                                    <small class="opacity-75">
+                                        <i class="fas fa-arrow-up me-1"></i>+12% ce mois
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card bg-secondary text-white shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0">{{ stats.total_orders }}</h4>
+                                            <small>Commandes</small>
+                                        </div>
+                                        <i class="fas fa-shopping-cart fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent border-0">
+                                    <small class="opacity-75">
+                                        <i class="fas fa-arrow-up me-1"></i>+8% ce mois
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card bg-success text-white shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0">{{ stats.total_revenue|number_format(2, ',', ' ') }} €</h4>
+                                            <small>Revenu total</small>
+                                        </div>
+                                        <i class="fas fa-euro-sign fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent border-0">
+                                    <small class="opacity-75">
+                                        <i class="fas fa-arrow-up me-1"></i>+15% ce mois
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card bg-info text-white shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="mb-0">{{ stats.total_customers ?? 2 }}</h4>
+                                            <small>Clients</small>
+                                        </div>
+                                        <i class="fas fa-users fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent border-0">
+                                    <small class="opacity-75">
+                                        <i class="fas fa-arrow-up me-1"></i>+5% ce mois
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activités récentes et actions -->
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <!-- Dernières commandes -->
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Dernières commandes</h5>
+                                    <a class="btn btn-sm btn-pink" href="{{ path('admin_orders') }}">Voir tout</a>
+                                </div>
+                                <div class="card-body">
+                                    {% if recent_orders|length > 0 %}
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>#</th>
+                                                        <th>Date</th>
+                                                        <th>Client</th>
+                                                        <th>Montant</th>
+                                                        <th>Statut</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% for o in recent_orders %}
+                                                        <tr class="recent-order-item">
+                                                            <td><strong>#{{ o.id }}</strong></td>
+                                                            <td>{{ o.createdAt|date('d/m/Y H:i') }}</td>
+                                                            <td>
+                                                                <div>
+                                                                    <strong>{{ o.customerName }}</strong>
+                                                                    <br>
+                                                                    <small class="text-muted">{{ o.customerEmail }}</small>
+                                                                </div>
+                                                            </td>
+                                                            <td><strong>{{ o.total }} €</strong></td>
+                                                            <td>
+                                                                <span class="badge bg-{{ o.getStatusColor() }}">
+                                                                    {{ o.getStatusLabel() }}
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <div class="btn-group btn-group-sm">
+                                                                    <a href="{{ path('admin_orders_show', {id: o.id}) }}" 
+                                                                       class="btn btn-pink" title="Voir">
+                                                                        <i class="fas fa-eye"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    {% else %}
+                                        <div class="text-center text-muted py-4">
+                                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                                            <p class="mb-0">Aucune commande pour le moment.</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Produits récents -->
+                            <div class="card shadow-sm">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0"><i class="fas fa-box me-2"></i>Produits récents</h5>
+                                    <a class="btn btn-sm btn-pink" href="{{ path('admin_products') }}">Voir tout</a>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        {% if recent_products|default([])|length > 0 %}
+                                            {% for product in recent_products|slice(0, 4) %}
+                                                <div class="col-md-6 col-lg-3 mb-3">
+                                                    <div class="card border-pink h-100">
+                                                        {% if product.image %}
+                                                            <img src="{{ asset('images/products/' ~ product.image) }}" 
+                                                                 class="card-img-top" style="height: 120px; object-fit: cover;" 
+                                                                 alt="{{ product.name }}">
+                                                        {% endif %}
+                                                        <div class="card-body p-2">
+                                                            <h6 class="card-title small mb-1">{{ product.name }}</h6>
+                                                            <p class="card-text small text-muted mb-1">
+                                                                {% if product.category %}{{ product.category.name }}{% endif %}
+                                                            </p>
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <span class="text-pink fw-bold">{{ product.price }} €</span>
+                                                                <span class="badge bg-light text-dark">Stock: {{ product.stock }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        {% else %}
+                                            <div class="col-12 text-center text-muted py-4">
+                                                <i class="fas fa-box fa-3x mb-3"></i>
+                                                <p>Aucun produit pour le moment.</p>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <!-- Actions rapides -->
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Actions rapides</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <a class="btn btn-pink" href="{{ path('admin_categories') }}">
+                                            <i class="fas fa-tags me-2"></i>Gérer catégories
+                                        </a>
+                                        <a class="btn btn-outline-pink" href="{{ path('admin_products') }}">
+                                            <i class="fas fa-box-open me-2"></i>Voir produits
+                                        </a>
+                                        <a class="btn btn-outline-pink" href="{{ path('admin_orders') }}">
+                                            <i class="fas fa-shopping-cart me-2"></i>Voir commandes
+                                        </a>
+                                        <a class="btn btn-outline-pink" href="{{ path('admin_stock_index') }}">
+                                            <i class="fas fa-warehouse me-2"></i>Gérer stocks
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Produits populaires -->
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0"><i class="fas fa-fire me-2"></i>Produits populaires</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="list-group list-group-flush">
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Baume Hydratant Bébé</h6>
+                                                <small class="text-muted">Soins du visage</small>
+                                            </div>
+                                            <span class="badge bg-pink rounded-pill">12</span>
+                                        </div>
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Brume Parfumée Rose</h6>
+                                                <small class="text-muted">Parfums</small>
+                                            </div>
+                                            <span class="badge bg-pink rounded-pill">8</span>
+                                        </div>
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Rouge à Lèvres Nude</h6>
+                                                <small class="text-muted">Maquillage</small>
+                                            </div>
+                                            <span class="badge bg-pink rounded-pill">6</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alertes stocks -->
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>Alertes stocks
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="list-group list-group-flush">
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Gel Doux</h6>
+                                                <small class="text-muted">Stock: 2</small>
+                                            </div>
+                                            <span class="badge bg-warning">Faible</span>
+                                        </div>
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Crème Nuit</h6>
+                                                <small class="text-muted">Stock: 0</small>
+                                            </div>
+                                            <span class="badge bg-danger">Rupture</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="{{ path('admin_stock_index') }}" class="btn btn-sm btn-pink w-100">
+                                            <i class="fas fa-warehouse me-2"></i>Gérer les stocks
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+// Animation des statistiques
+document.querySelectorAll('.stat-card').forEach(card => {
+    card.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            this.style.transform = '';
+        }, 200);
+    });
+});
+</script>
+{% endblock %}

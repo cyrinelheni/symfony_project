@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commandes - Admin{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-pink text-black">
+                    <h3 class="mb-0">
+                        <i class="fas fa-shopping-cart me-2"></i>Gestion des Commandes
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-pink">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date</th>
+                                    <th>Client</th>
+                                    <th>Total</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                    <tr>
+                                        <td><strong>#{{ order.id }}</strong></td>
+                                        <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+                                        <td>
+                                            <strong>{{ order.customerName }}</strong><br>
+                                            <small class="text-muted">{{ order.customerEmail }}</small>
+                                        </td>
+                                        <td><span class="text-pink fw-bold">{{ order.total }} €</span></td>
+                                        <td>
+                                            <span class="badge bg-{{ order.getStatusColor() }}">
+                                                <i class="fas fa-{{ order.status == 'pending' ? 'clock' : order.status == 'confirmed' ? 'check' : order.status == 'shipped' ? 'truck' : order.status == 'delivered' ? 'check-circle' : 'times' }} me-1"></i>
+                                                {{ order.getStatusLabel() }}
+                                            </span>
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="btn-group" role="group">
+                                                <a href="{{ path('admin_orders_show', {id: order.id}) }}" 
+                                                   class="btn btn-sm btn-pink" title="Voir les détails">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                {% if order.status == 'pending' %}
+                                                    <span class="badge bg-warning ms-1" title="En attente de validation">
+                                                        <i class="fas fa-exclamation-triangle"></i>
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                                            <p>Aucune commande pour le moment.</p>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {% if orders|length > 0 %}
+                        <div class="row mt-3">
+                            <div class="col-md-3">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-warning">En attente</h6>
+                                        <h4 class="mb-0">{{ orders|filter(order => order.status == 'pending')|length }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-info">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-info">Confirmées</h6>
+                                        <h4 class="mb-0">{{ orders|filter(order => order.status == 'confirmed')|length }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-primary">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-primary">Expédiées</h6>
+                                        <h4 class="mb-0">{{ orders|filter(order => order.status == 'shipped')|length }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-success">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-success">Livrées</h6>
+                                        <h4 class="mb-0">{{ orders|filter(order => order.status == 'delivered')|length }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

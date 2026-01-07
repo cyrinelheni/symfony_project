@@ -1,0 +1,30 @@
+/* Custom styles for the cosmetics shop */
+
+.bg-pink {
+    background-color: #e91e63 !important;
+}
+
+.bg-light-pink {
+    background-color: #fce4ec !important;
+}
+
+.btn-pink {
+    background-color: #e91e63;
+    border-color: #e91e63;
+    color: white;
+}
+
+.btn-pink:hover {
+    background-color: #d81b60;
+    border-color: #d81b60;
+    color: white;
+}
+
+.brand-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+<div class="d-flex justify-content-between align-items-center mb-3 bg-pink">
+    <h1 class="text-pink mb-0">Produits</h1>
+    <a href="{{ path('admin_products_new') }}" class="btn btn-pink">Nouveau produit</a>
+</div>
